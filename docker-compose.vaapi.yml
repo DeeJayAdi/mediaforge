@@ -1,0 +1,8 @@
+# AMD i Intel. RENDER_GID sprawdzisz poleceniem: stat -c %g /dev/dri/renderD128
+# docker compose -f docker-compose.yml -f docker-compose.vaapi.yml up -d
+services:
+  mediaforge:
+    devices:
+      - /dev/dri:/dev/dri
+    group_add:
+      - "${RENDER_GID:?ustaw RENDER_GID w pliku .env}"

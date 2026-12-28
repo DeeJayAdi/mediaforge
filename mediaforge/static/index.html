@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>mediaforge</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%231f5eff'/><path d='M4 11V5l4 4 4-4v6' fill='none' stroke='white' stroke-width='2'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>mediaforge</h1>
+  <p id="server" role="status"></p>
+</header>
+<main>
+  <label id="drop" class="drop">
+    <input type="file" id="picker" multiple accept="video/*,audio/*,.mkv,.flac,.opus,.ts,.mts,.m2ts,.wmv,.wma,.flv,.ape,.amr">
+    <strong>Wybierz pliki lub upuść je tutaj</strong>
+    <span id="limits"></span>
+  </label>
+  <p id="notice" class="notice" role="alert" hidden></p>
+  <section id="list" aria-label="Pliki"></section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

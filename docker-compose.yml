@@ -1,0 +1,19 @@
+services:
+  mediaforge:
+    image: ghcr.io/deejayadi/mediaforge:latest
+    build: .
+    restart: unless-stopped
+    stop_grace_period: 30s
+    ports:
+      - "${HTTP_PORT:-8080}:8080"
+    environment:
+      DATA_DIR: ${DATA_DIR:-/mnt/data/mediaforge}
+      RETENTION_DAYS: ${RETENTION_DAYS:-7}
+      MAX_UPLOAD_GB: ${MAX_UPLOAD_GB:-20}
+      WORKERS: ${WORKERS:-1}
+      GPU: ${GPU:-auto}
+      PUID: ${PUID:-1000}
+      PGID: ${PGID:-1000}
+    volumes:
+      # Ta sama ścieżka na hoście i w kontenerze, ustawiana jedną zmienną.
+      - ${DATA_DIR:-/mnt/data/mediaforge}:${DATA_DIR:-/mnt/data/mediaforge}
