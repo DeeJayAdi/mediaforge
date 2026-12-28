@@ -1,0 +1,10 @@
+# docker compose -f docker-compose.yml -f docker-compose.nvidia.yml up -d
+services:
+  mediaforge:
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu, video]
