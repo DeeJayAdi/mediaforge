@@ -45,8 +45,10 @@ try:
     owner = docker("exec", NAME, "stat", "-c", "%u", "/mnt/data/mediaforge/mediaforge.db").decode().strip()
     assert owner == "1000", f"aplikacja działa jako uid {owner}"
 
-    film = docker("exec", NAME, "ffmpeg", "-loglevel", "error", "-f", "lavfi", "-i",
-                  "testsrc2=size=1920x1080:rate=30:duration=60", "-preset", "ultrafast", "-f", "matroska", "-")
+    # Przez plik, nie przez potok: MKV z potoku nie ma zapisanej długości, więc nie byłoby postępu w procentach.
+    film = docker("exec", NAME, "sh", "-c",
+                  "ffmpeg -loglevel error -f lavfi -i testsrc2=size=1920x1080:rate=30:duration=60 "
+                  "-preset ultrafast /tmp/film.mkv && cat /tmp/film.mkv && rm /tmp/film.mkv")
     fid = call("POST", "/api/uploads", {"name": "film.mkv", "size": len(film)})["id"]
     for i in range(0, len(film), 8 << 20):
         call("PATCH", f"/api/uploads/{fid}?offset={i}", raw=film[i:i + (8 << 20)])
